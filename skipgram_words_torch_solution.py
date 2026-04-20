@@ -105,7 +105,7 @@ class SkipGramWordsModel(nn.Module):
 def train_skipgram_words(
     model: SkipGramWordsModel,
     loader: DataLoader,
-    epochs: int = 100,
+    epochs: int = 200,
     lr: float = 0.01,
 ) -> list[float]:
     # Optimizer and loss
@@ -171,12 +171,18 @@ def predict_next_word(
 def main() -> None:
     # Demo text
     text = """
-    i love this movie and i love this song
-    i hate this ending but i love this actor
-    this movie is good and this song is good
-    I hate this movie but i love this song
-    I hate oll people but i love this song
-    I hate cars and I hate stuff 
+    i love this movie and i love this song because the story is warm and the music is bright
+    i love this actor and i love this scene because the ending is strong and the dialogue is clear
+    i hate this ending but i love this character because the idea is good and the pacing is fast
+    this movie is good and this song is good because the rhythm is smooth and the mood is calm
+    this actor is great and this director is great because the camera work is clean and the plot is focused
+    i love this book and i love this chapter because the writing is simple and the message is clear
+    i hate this moment when the story is slow but i love this part when the action is sharp
+    this scene is beautiful and this moment is beautiful because the light is soft and the colors are vivid
+    the audience loves this movie and the audience loves this actor because the performance is honest and natural
+    the critics praise this film and the critics praise this script because the structure is solid and thoughtful
+    i enjoy this music when the beat is steady and i enjoy this ending when the final scene is quiet
+    this story feels fresh and this story feels human because the characters are kind and the conflict is real
     """
 
     # Preprocess text
@@ -190,13 +196,14 @@ def main() -> None:
 
     # Train model
     model = SkipGramWordsModel(vocab_size=len(stoi), embed_dim=16, pad_id=stoi[PAD])
-    losses = train_skipgram_words(model, loader, epochs=80, lr=0.01)
+    losses = train_skipgram_words(model, loader, epochs=200, lr=0.01)
 
     print("vocab", len(stoi))
     print("pairs", len(pairs))
     print("loss", round(losses[-1], 4))
     print("next", predict_next_word(model, ["i", "love"], stoi, itos, topk=3))
     print("next", predict_next_word(model, ["i", "hate", "this"], stoi, itos, topk=3))
+    print("next", predict_next_word(model, ["this", "movie"], stoi, itos, topk=3))
 
 
 if __name__ == "__main__":
